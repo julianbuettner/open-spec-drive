@@ -1,0 +1,134 @@
+# The tests that detection finds in this example, in the order of their files and lines
+# (DETECT-034, `tests/detection.rs`), each with the names its runner lists for it
+# (DETECT-036, DETECT-037, DETECT-042), and the tests that the runner lists and
+# detection does not find, each with the spec that says why (DETECT-035,
+# `tests/runners/`).
+
+[[test]]
+name = "LoadsTheSavedStock"
+file = "StockStoreTests.cs"
+line = 11
+runner = [
+  "Inventory.Tests.MemoryStockStoreTests.LoadsTheSavedStock",
+  "Inventory.Tests.LatestStockStoreTests.LoadsTheSavedStock",
+]
+
+[[test]]
+name = "LoadsNothingBeforeASave"
+file = "StockStoreTests.cs"
+line = 20
+runner = [
+  "Inventory.Tests.MemoryStockStoreTests.LoadsNothingBeforeASave",
+  "Inventory.Tests.LatestStockStoreTests.LoadsNothingBeforeASave",
+]
+
+[[test]]
+name = "TakesNothing"
+file = "StockTests.Empty.cs"
+line = 12
+runner = ["Inventory.Tests.StockTests+WhenEmpty.TakesNothing"]
+
+[[test]]
+name = "Inv_007_StillTakesNothing"
+file = "StockTests.Empty.cs"
+line = 21
+runner = ["Inventory.Tests.StockTests+WhenEmpty+AndAskedAgain.Inv_007_StillTakesNothing"]
+
+[[test]]
+name = "AddsAnItem"
+file = "StockTests.cs"
+line = 11
+runner = ["Inventory.Tests.StockTests.AddsAnItem"]
+
+[[test]]
+name = "Inv_004_CountsAsync"
+file = "StockTests.cs"
+line = 19
+runner = ["Inventory.Tests.StockTests.Inv_004_CountsAsync"]
+
+[[test]]
+name = "Takes"
+file = "StockTests.cs"
+line = 30
+runner = [
+  "Inventory.Tests.StockTests.Takes (1,True)",
+  "Inventory.Tests.StockTests.Takes (5,False)",
+  "Inventory.Tests.StockTests.takes all there is",
+]
+# The name that `DisplayName` gives, listed in place of the method's.
+display_name = "takes all there is"
+
+[[test]]
+name = "RejectsAnInvalidCount"
+file = "StockTests.cs"
+line = 41
+runner = [
+  "Inventory.Tests.StockTests.RejectsAnInvalidCount (0)",
+  "Inventory.Tests.StockTests.RejectsAnInvalidCount (-1)",
+]
+
+[[test]]
+name = "CountsNothingOfAnUnknownItem"
+file = "StockTests.cs"
+line = 49
+runner = ["Inventory.Tests.StockTests.CountsNothingOfAnUnknownItem (\"pen\")"]
+
+[[test]]
+name = "TakesBackAReturn"
+file = "StockTests.cs"
+line = 57
+runner = ["Inventory.Tests.StockTests.TakesBackAReturn"]
+
+[[test]]
+name = "StartsEmpty"
+file = "StockTests.cs"
+line = 62
+runner = ["Inventory.Tests.StockTests.a new stock is empty"]
+# The name that `DisplayName` gives, listed in place of the method's.
+display_name = "a new stock is empty"
+
+[[test]]
+name = "WithTheNamespace"
+file = "StockTests.cs"
+line = 68
+runner = ["Inventory.Tests.StockTests.WithTheNamespace"]
+
+[[test]]
+name = "WithTheSuffix"
+file = "StockTests.cs"
+line = 73
+runner = ["Inventory.Tests.StockTests.WithTheSuffix"]
+
+[[test]]
+name = "WithTheGlobalAlias"
+file = "StockTests.cs"
+line = 78
+runner = ["Inventory.Tests.StockTests.WithTheGlobalAlias"]
+
+[[test]]
+name = "InAnAttributeList"
+file = "StockTests.cs"
+line = 83
+runner = ["Inventory.Tests.StockTests.InAnAttributeList"]
+
+[[test]]
+name = "OverSeveralLines"
+file = "StockTests.cs"
+line = 92
+runner = ["Inventory.Tests.StockTests.OverSeveralLines (\"pen\",2)"]
+
+[[test]]
+name = "UsesAHelper"
+file = "StockTests.cs"
+line = 118
+runner = ["Inventory.Tests.StockTests.UsesAHelper"]
+
+# `[SlowTestMethod]`, an attribute of the example that derives from `TestMethod`.
+[[undetected]]
+runner = "Inventory.Tests.UndetectedTests.WithADerivedAttribute"
+spec = "DETECT-043"
+
+# `[Check]`, a `using` alias of `TestMethod`.
+[[undetected]]
+runner = "Inventory.Tests.UndetectedTests.WithAnAlias"
+spec = "DETECT-043"

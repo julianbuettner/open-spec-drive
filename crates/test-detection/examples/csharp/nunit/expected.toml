@@ -1,0 +1,146 @@
+# The tests that detection finds in this example, in the order of their files and lines
+# (DETECT-034, `tests/detection.rs`), each with the names its runner lists for it
+# (DETECT-036, DETECT-037, DETECT-042), and the tests that the runner lists and
+# detection does not find, each with the spec that says why (DETECT-035,
+# `tests/runners/`).
+
+[[test]]
+name = "IsFreezing"
+file = "TemperatureTests.Freezing.cs"
+line = 11
+runner = ["Thermo.Tests.TemperatureTests+BelowZero.IsFreezing"]
+
+[[test]]
+name = "Temp_005_IsBelowThirtyTwo"
+file = "TemperatureTests.Freezing.cs"
+line = 19
+runner = ["Thermo.Tests.TemperatureTests+BelowZero+InFahrenheit.Temp_005_IsBelowThirtyTwo"]
+
+[[test]]
+name = "ConvertsTheFreezingPoint"
+file = "TemperatureTests.cs"
+line = 8
+runner = ["Thermo.Tests.TemperatureTests.ConvertsTheFreezingPoint"]
+
+[[test]]
+name = "Temp_002_ReadsTheSensor"
+file = "TemperatureTests.cs"
+line = 14
+runner = ["Thermo.Tests.TemperatureTests.Temp_002_ReadsTheSensor"]
+
+[[test]]
+name = "Converts"
+file = "TemperatureTests.cs"
+line = 22
+runner = [
+  "Thermo.Tests.TemperatureTests.Converts(0,32)",
+  "Thermo.Tests.TemperatureTests.Converts(100,212)",
+  "Thermo.Tests.TemperatureTests.the scales meet at minus forty",
+]
+# The name that `TestName` gives, listed in place of the method's.
+display_name = "the scales meet at minus forty"
+
+[[test]]
+name = "Freezes"
+file = "TemperatureTests.cs"
+line = 30
+runner = [
+  "Thermo.Tests.TemperatureTests.Freezes(-10.0d)",
+  "Thermo.Tests.TemperatureTests.Freezes(0.0d)",
+]
+
+[[test]]
+name = "ConvertsBackAndForth"
+file = "TemperatureTests.cs"
+line = 36
+runner = [
+  "Thermo.Tests.TemperatureTests.ConvertsBackAndForth(-5.0d,1)",
+  "Thermo.Tests.TemperatureTests.ConvertsBackAndForth(-5.0d,2)",
+  "Thermo.Tests.TemperatureTests.ConvertsBackAndForth(37.0d,1)",
+  "Thermo.Tests.TemperatureTests.ConvertsBackAndForth(37.0d,2)",
+]
+
+[[test]]
+name = "RoundTrips"
+file = "TemperatureTests.cs"
+line = 50
+runner = [
+  "Thermo.Tests.TemperatureTests.RoundTrips(-1.5d)",
+  "Thermo.Tests.TemperatureTests.RoundTrips(25.0d)",
+]
+
+[[test]]
+name = "ConvertsToKelvin"
+file = "TemperatureTests.cs"
+line = 56
+runner = ["Thermo.Tests.TemperatureTests.ConvertsToKelvin"]
+
+[[test]]
+name = "ReadsARealSensor"
+file = "TemperatureTests.cs"
+line = 61
+runner = ["Thermo.Tests.TemperatureTests.ReadsARealSensor"]
+
+[[test]]
+name = "WithTheNamespace"
+file = "TemperatureTests.cs"
+line = 66
+runner = ["Thermo.Tests.TemperatureTests.WithTheNamespace"]
+
+[[test]]
+name = "WithTheSuffix"
+file = "TemperatureTests.cs"
+line = 71
+runner = ["Thermo.Tests.TemperatureTests.WithTheSuffix"]
+
+[[test]]
+name = "WithTheGlobalAlias"
+file = "TemperatureTests.cs"
+line = 76
+runner = ["Thermo.Tests.TemperatureTests.WithTheGlobalAlias"]
+
+[[test]]
+name = "InAnAttributeList"
+file = "TemperatureTests.cs"
+line = 81
+runner = ["Thermo.Tests.TemperatureTests.InAnAttributeList"]
+
+[[test]]
+name = "OverSeveralLines"
+file = "TemperatureTests.cs"
+line = 89
+runner = ["Thermo.Tests.TemperatureTests.OverSeveralLines(212,100)"]
+
+[[test]]
+name = "UsesAHelper"
+file = "TemperatureTests.cs"
+line = 107
+runner = ["Thermo.Tests.TemperatureTests.UsesAHelper"]
+
+[[test]]
+name = "ReadsTheTemperature"
+file = "ThermometerTests.cs"
+line = 11
+runner = [
+  "Thermo.Tests.AveragingThermometerTests.ReadsTheTemperature",
+  "Thermo.Tests.FixedThermometerTests.ReadsTheTemperature",
+]
+
+[[test]]
+name = "ReadsBelowZero"
+file = "ThermometerTests.cs"
+line = 17
+runner = [
+  "Thermo.Tests.AveragingThermometerTests.ReadsBelowZero(-3)",
+  "Thermo.Tests.FixedThermometerTests.ReadsBelowZero(-3)",
+]
+
+# `[SlowTest]`, an attribute of the example that derives from `Test`.
+[[undetected]]
+runner = "Thermo.Tests.UndetectedTests.WithADerivedAttribute"
+spec = "DETECT-043"
+
+# `[Check]`, a `using` alias of `Test`.
+[[undetected]]
+runner = "Thermo.Tests.UndetectedTests.WithAnAlias"
+spec = "DETECT-043"

@@ -1,0 +1,125 @@
+# The tests that detection finds in this example, in the order of their files and lines
+# (DETECT-034, `tests/detection.rs`), each with the names its runner lists for it
+# (DETECT-036, DETECT-037), and the tests that the runner lists and detection does not
+# find, each with the spec that says why (DETECT-035, `tests/runners/`).
+
+[[test]]
+name = "totals an empty cart"
+file = "src/cart.test.ts"
+line = 5
+runner = ["totals an empty cart"]
+
+[[test]]
+name = "totals the items"
+file = "src/cart.test.ts"
+line = 10
+runner = ["cart > totals the items"]
+
+[[test]]
+name = "takes off a percentage"
+file = "src/cart.test.ts"
+line = 15
+runner = ["cart > discount > takes off a percentage"]
+
+[[test]]
+name = "rejects more than 100 %"
+file = "src/cart.test.ts"
+line = 20
+runner = ["cart > discount > rejects more than 100 %"]
+
+[[test]]
+name = "a name on its own line"
+file = "src/cart.test.ts"
+line = 27
+runner = ["a name on its own line"]
+
+[[test]]
+name = "a template literal without substitutions"
+file = "src/cart.test.ts"
+line = 33
+runner = ["a template literal without substitutions"]
+
+[[test]]
+name = "a skipped test"
+file = "src/cart.test.ts"
+line = 37
+runner = ["a skipped test"]
+
+[[test]]
+name = "a test still to write"
+file = "src/cart.test.ts"
+line = 39
+runner = ["a test still to write"]
+
+[[test]]
+name = "a test that is expected to fail"
+file = "src/cart.test.ts"
+line = 41
+runner = ["a test that is expected to fail"]
+
+[[test]]
+name = "a concurrent test"
+file = "src/cart.test.ts"
+line = 45
+runner = ["a concurrent test"]
+
+[[test]]
+name = "uses a helper"
+file = "src/cart.test.ts"
+line = 56
+runner = ["uses a helper"]
+
+[[test]]
+name = "formats the total"
+file = "src/cart.test.ts"
+line = 80
+runner = [
+  "in EUR > formats the total",
+  "in USD > formats the total",
+]
+
+[[test]]
+name = "a focused test"
+file = "src/focused.test.ts"
+line = 6
+runner = ["a focused test"]
+
+[[test]]
+name = "skipped while another is focused"
+file = "src/focused.test.ts"
+line = 10
+runner = ["skipped while another is focused"]
+
+# The name is a variable.
+[[undetected]]
+runner = "a name in a variable"
+file = "src/cart.test.ts"
+spec = "DETECT-014"
+
+# A template literal with a substitution, in a loop.
+[[undetected]]
+runner = "discounts 0 %"
+file = "src/cart.test.ts"
+spec = "DETECT-014"
+
+[[undetected]]
+runner = "discounts 50 %"
+file = "src/cart.test.ts"
+spec = "DETECT-014"
+
+# `test.each`.
+[[undetected]]
+runner = "adds 1 and 1"
+file = "src/cart.test.ts"
+spec = "DETECT-014"
+
+[[undetected]]
+runner = "adds 2 and 3"
+file = "src/cart.test.ts"
+spec = "DETECT-014"
+
+# `test.skip.concurrent`.
+[[undetected]]
+runner = "a member of a member"
+file = "src/cart.test.ts"
+spec = "DETECT-013"

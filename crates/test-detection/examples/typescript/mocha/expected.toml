@@ -1,0 +1,81 @@
+# The tests that detection finds in this example, in the order of their files and lines
+# (DETECT-034, `tests/detection.rs`), each with the names its runner lists for it
+# (DETECT-036, DETECT-037), and the tests that the runner lists and detection does not
+# find, each with the spec that says why (DETECT-035, `tests/runners/`).
+
+[[test]]
+name = "a focused test"
+file = "test/focused.test.ts"
+line = 6
+runner = ["a focused test"]
+
+[[test]]
+name = "starts empty"
+file = "test/stack.test.ts"
+line = 5
+runner = ["starts empty"]
+
+[[test]]
+name = "pops the last pushed item"
+file = "test/stack.test.ts"
+line = 10
+runner = ["stack pops the last pushed item"]
+
+[[test]]
+name = "leaves the item on the stack"
+file = "test/stack.test.ts"
+line = 18
+runner = ["stack peek leaves the item on the stack"]
+
+[[test]]
+name = "is skipped with its block"
+file = "test/stack.test.ts"
+line = 27
+runner = ["stack a skipped block is skipped with its block"]
+
+[[test]]
+name = "a name on its own line"
+file = "test/stack.test.ts"
+line = 32
+runner = ["a name on its own line"]
+
+[[test]]
+name = "a skipped test"
+file = "test/stack.test.ts"
+line = 43
+runner = ["a skipped test"]
+
+[[test]]
+name = "skipped with xit"
+file = "test/stack.test.ts"
+line = 45
+runner = ["skipped with xit"]
+
+[[test]]
+name = "a pending test without a function"
+file = "test/stack.test.ts"
+line = 47
+runner = ["a pending test without a function"]
+
+[[test]]
+name = "uses a helper"
+file = "test/stack.test.ts"
+line = 56
+runner = ["uses a helper"]
+
+# `specify`, Mocha's other name for `it`.
+[[undetected]]
+runner = "written with specify"
+file = "test/stack.test.ts"
+spec = "DETECT-012"
+
+# A template literal with a substitution, in a loop.
+[[undetected]]
+runner = "pushes x"
+file = "test/stack.test.ts"
+spec = "DETECT-014"
+
+[[undetected]]
+runner = "pushes y"
+file = "test/stack.test.ts"
+spec = "DETECT-014"

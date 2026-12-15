@@ -1,0 +1,6 @@
+# Builds and installed packages, also those of the example projects
+# (crates/test-detection/examples/).
+target/
+node_modules/
+/crates/test-detection/examples/csharp/*/bin/
+/crates/test-detection/examples/csharp/*/obj/

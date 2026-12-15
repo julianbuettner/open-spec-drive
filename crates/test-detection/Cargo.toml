@@ -1,0 +1,37 @@
+[package]
+name = "test-detection"
+description = "Finds tests and lint rules in source code without compiling it: Rust, TypeScript and C#. No I/O."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+# `examples/` holds projects of their own (DETECT-033), no examples of this crate.
+autoexamples = false
+
+[lints]
+workspace = true
+
+[dependencies]
+# TypeScript (DETECT-027).
+oxc_allocator = { version = "0.159.0", default-features = false }
+oxc_ast = { version = "0.159.0", default-features = false }
+oxc_ast_visit = { version = "0.159.0", default-features = false }
+oxc_parser = { version = "0.159.0", default-features = false }
+oxc_span = { version = "0.159.0", default-features = false }
+# Rust (DETECT-026); `span-locations` gives the line of a test's name.
+proc-macro2 = { version = "1.0.107", default-features = false, features = ["span-locations"] }
+syn = { version = "3.0.10", default-features = false, features = ["full", "parsing"] }
+# C# (DETECT-040); the grammar is C code, so building needs a C compiler.
+tree-sitter = { version = "0.27.2", default-features = false }
+tree-sitter-c-sharp = "0.24.0"
+# `clippy.toml` (DETECT-028, DETECT-029).
+serde = { version = "1.0.229", features = ["derive"] }
+toml = { version = "1.2.1", default-features = false, features = ["std", "parse", "serde"] }
+# DETECT-030.
+thiserror = "2.0.21"
+
+[dev-dependencies]
+# The output of the test runners in `tests/runners/` (DETECT-039).
+serde_json = "1.0.154"

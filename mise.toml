@@ -1,0 +1,32 @@
+[tools]
+# The toolchain of `rust-toolchain.toml`, also for the Rust examples of `test-detection`.
+rust = "1.100.0"
+# The TypeScript examples (crates/test-detection/examples/typescript/) and their runners,
+# with aube as package manager.
+node = "26.13.1"
+aube = "2.8.5"
+# The .NET SDK of the C# examples (crates/test-detection/examples/csharp/) and their runners.
+dotnet = "10.0.404"
+
+# `mise run ci` runs the checks of CI (`.github/workflows/ci.yml`) locally. The tasks run in
+# parallel; cargo serializes on its build directory lock.
+[tasks.ci]
+description = "All checks of CI, locally"
+depends = ["ci:fmt", "ci:clippy", "ci:test", "ci:runners", "ci:specs"]
+
+[tasks."ci:fmt"]
+run = "cargo fmt --check"
+
+[tasks."ci:clippy"]
+run = "cargo clippy --locked --all-targets -- -D warnings"
+
+[tasks."ci:test"]
+run = "cargo test --locked"
+
+# Detection against the test runners of the examples (DETECT-035), ignored by a plain
+# `cargo test` since it needs their toolchains.
+[tasks."ci:runners"]
+run = "cargo test --locked --package test-detection --test runners -- --include-ignored"
+
+[tasks."ci:specs"]
+run = ["cargo spec validate", "cargo spec check"]

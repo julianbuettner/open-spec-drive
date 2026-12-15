@@ -1,0 +1,12 @@
+# Async tests with Tokio's test attribute.
+[package]
+name = "example-tokio"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+tokio = { version = "1.54.1", features = ["macros", "rt", "rt-multi-thread", "time"] }
+
+# A project of its own, not part of a workspace above it.
+[workspace]

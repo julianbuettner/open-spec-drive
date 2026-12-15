@@ -1,0 +1,12 @@
+{
+  "name": "example-mocha",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "mocha test/*.test.ts"
+  },
+  "devDependencies": {
+    "@types/mocha": "10.0.10",
+    "mocha": "12.0.3"
+  }
+}

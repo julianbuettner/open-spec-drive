@@ -1,0 +1,31 @@
+# The checks of this repository (BUILD-010, BUILD-011); `mise run ci` runs them locally.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  # Rust comes from `rust-toolchain.toml`, which the runner's rustup installs on first use.
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: cargo fmt --check
+      - run: cargo clippy --locked --all-targets -- -D warnings
+      - run: cargo test --locked
+      - run: cargo spec validate
+      - run: cargo spec check
+
+  # Detection against the test runners of the examples (DETECT-035), with the toolchains
+  # of `mise.toml`.
+  runners:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: jdx/mise-action@v5
+      - run: mise run ci:runners

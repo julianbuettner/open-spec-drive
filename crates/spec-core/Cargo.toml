@@ -1,0 +1,18 @@
+[package]
+name = "spec-core"
+description = "Parse and validate specs, map tests and lint rules to spec IDs. No I/O."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+pulldown-cmark = { version = "0.13.6", default-features = false }
+serde = { version = "1.0.229", features = ["derive"] }
+test-detection.workspace = true
+toml = { version = "1.2.1", default-features = false, features = ["std", "parse", "serde"] }

@@ -1,0 +1,80 @@
+# The tests that detection finds in this example, in the order of their files and lines
+# (DETECT-034, `tests/detection.rs`), each with the names its runner lists for it
+# (DETECT-036, DETECT-037), and the tests that the runner lists and detection does not
+# find, each with the spec that says why (DETECT-035, `tests/runners/`).
+
+[[test]]
+name = "adds_two_numbers"
+file = "src/lib.rs"
+line = 30
+runner = ["tests::adds_two_numbers"]
+
+[[test]]
+name = "ignored_test"
+file = "src/lib.rs"
+line = 36
+runner = ["tests::ignored_test"]
+
+[[test]]
+name = "panics_on_overflow"
+file = "src/lib.rs"
+line = 42
+runner = ["tests::panics_on_overflow"]
+
+[[test]]
+name = "returns_a_result"
+file = "src/lib.rs"
+line = 47
+runner = ["tests::returns_a_result"]
+
+[[test]]
+name = "name_on_its_own_line"
+file = "src/lib.rs"
+line = 56
+runner = ["tests::name_on_its_own_line"]
+
+[[test]]
+name = "uses_a_helper"
+file = "src/lib.rs"
+line = 66
+runner = ["tests::uses_a_helper"]
+
+[[test]]
+name = "two_modules_deep"
+file = "src/lib.rs"
+line = 73
+runner = ["tests::nested::deeper::two_modules_deep"]
+
+[[test]]
+name = "parses_a_number"
+file = "src/parse.rs"
+line = 12
+runner = ["parse::tests::parses_a_number"]
+
+[[test]]
+name = "rejects_text"
+file = "src/parse.rs"
+line = 17
+runner = ["parse::tests::rejects_text"]
+
+[[test]]
+name = "adds_from_outside_the_crate"
+file = "tests/arithmetic.rs"
+line = 6
+runner = ["adds_from_outside_the_crate"]
+
+[[test]]
+name = "with_the_full_path_of_the_attribute"
+file = "tests/arithmetic.rs"
+line = 11
+runner = ["with_the_full_path_of_the_attribute"]
+
+# Written by `generated_test!`.
+[[undetected]]
+runner = "tests::generated_by_a_macro"
+spec = "DETECT-011"
+
+# The doc test of `add`.
+[[undetected]]
+runner = "src/lib.rs - add (line 8)"
+spec = "DETECT-032"

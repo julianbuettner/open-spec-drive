@@ -1,0 +1,47 @@
+# The tests that detection finds in this example, in the order of their files and lines
+# (DETECT-034, `tests/detection.rs`), each with the names its runner lists for it
+# (DETECT-036, DETECT-037), and the tests that the runner lists and detection does not
+# find, each with the spec that says why (DETECT-035, `tests/runners/`).
+
+[[test]]
+name = "uses_a_fixture"
+file = "src/lib.rs"
+line = 24
+runner = ["tests::uses_a_fixture"]
+
+[[test]]
+name = "converts"
+file = "src/lib.rs"
+line = 32
+runner = [
+  "tests::converts::case_1",
+  "tests::converts::case_2_boiling",
+  "tests::converts::case_3",
+]
+
+[[test]]
+name = "freezes_at_or_below_zero"
+file = "src/lib.rs"
+line = 37
+runner = [
+  "tests::freezes_at_or_below_zero::celsius_1__10",
+  "tests::freezes_at_or_below_zero::celsius_2_0",
+]
+
+[[test]]
+name = "with_the_path_of_the_attribute"
+file = "src/lib.rs"
+line = 43
+runner = ["tests::with_the_path_of_the_attribute::case_1"]
+
+[[test]]
+name = "ignored_test"
+file = "src/lib.rs"
+line = 49
+runner = ["tests::ignored_test"]
+
+[[test]]
+name = "a_plain_libtest_test_beside_them"
+file = "src/lib.rs"
+line = 52
+runner = ["tests::a_plain_libtest_test_beside_them"]

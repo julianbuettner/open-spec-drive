@@ -1,0 +1,6 @@
+# BUILD-002.
+too-many-lines-threshold = 40
+
+# BUILD-003.
+allow-unwrap-in-tests = true
+allow-expect-in-tests = true

@@ -1,0 +1,12 @@
+# Tests with rstest: fixtures and parameterised tests on top of libtest.
+[package]
+name = "example-rstest"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dev-dependencies]
+rstest = "0.29.1"
+
+# A project of its own, not part of a workspace above it.
+[workspace]

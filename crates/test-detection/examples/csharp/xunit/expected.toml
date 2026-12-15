@@ -1,0 +1,131 @@
+# The tests that detection finds in this example, in the order of their files and lines
+# (DETECT-034, `tests/detection.rs`), each with the names its runner lists for it
+# (DETECT-036, DETECT-037, DETECT-042), and the tests that the runner lists and
+# detection does not find, each with the spec that says why (DETECT-035,
+# `tests/runners/`).
+
+[[test]]
+name = "FindsASavedAccount"
+file = "AccountStoreTests.cs"
+line = 11
+runner = [
+  "Auth.Tests.MemoryAccountStoreTests.FindsASavedAccount",
+  "Auth.Tests.SortedAccountStoreTests.FindsASavedAccount",
+]
+
+[[test]]
+name = "FindsNoUnknownAccount"
+file = "AccountStoreTests.cs"
+line = 20
+runner = [
+  "Auth.Tests.MemoryAccountStoreTests.FindsNoUnknownAccount",
+  "Auth.Tests.SortedAccountStoreTests.FindsNoUnknownAccount",
+]
+
+[[test]]
+name = "RejectsThePassword"
+file = "AccountTests.Locked.cs"
+line = 13
+runner = ["Auth.Tests.AccountTests+WhenLocked.RejectsThePassword"]
+
+[[test]]
+name = "Auth_007_StaysLocked"
+file = "AccountTests.Locked.cs"
+line = 21
+runner = ["Auth.Tests.AccountTests+WhenLocked+AndAskedAgain.Auth_007_StaysLocked"]
+
+[[test]]
+name = "SignsInWithThePassword"
+file = "AccountTests.cs"
+line = 8
+runner = ["Auth.Tests.AccountTests.SignsInWithThePassword"]
+
+[[test]]
+name = "Auth_003_LocksAfterThreeAttempts"
+file = "AccountTests.cs"
+line = 14
+runner = ["Auth.Tests.AccountTests.Auth_003_LocksAfterThreeAttempts"]
+
+[[test]]
+name = "RejectsAWrongPassword"
+file = "AccountTests.cs"
+line = 27
+runner = [
+  "Auth.Tests.AccountTests.RejectsAWrongPassword(attempt: \"\")",
+  "Auth.Tests.AccountTests.RejectsAWrongPassword(attempt: \"Secret\")",
+]
+
+[[test]]
+name = "StaysOpenBelowTheLimit"
+file = "AccountTests.cs"
+line = 36
+runner = [
+  "Auth.Tests.AccountTests.StaysOpenBelowTheLimit(attempts: 1)",
+  "Auth.Tests.AccountTests.StaysOpenBelowTheLimit(attempts: 2)",
+]
+
+[[test]]
+name = "ResetsByEmail"
+file = "AccountTests.cs"
+line = 47
+runner = ["Auth.Tests.AccountTests.ResetsByEmail"]
+
+[[test]]
+name = "RunsOnlyWhenAskedFor"
+file = "AccountTests.cs"
+line = 52
+runner = ["Auth.Tests.AccountTests.RunsOnlyWhenAskedFor"]
+
+[[test]]
+name = "StartsOpen"
+file = "AccountTests.cs"
+line = 57
+runner = ["Auth.Tests.AccountTests.a new account is open"]
+# The name that `DisplayName` gives, listed in place of the method's.
+display_name = "a new account is open"
+
+[[test]]
+name = "WithTheNamespace"
+file = "AccountTests.cs"
+line = 63
+runner = ["Auth.Tests.AccountTests.WithTheNamespace"]
+
+[[test]]
+name = "WithTheSuffix"
+file = "AccountTests.cs"
+line = 68
+runner = ["Auth.Tests.AccountTests.WithTheSuffix"]
+
+[[test]]
+name = "WithTheGlobalAlias"
+file = "AccountTests.cs"
+line = 73
+runner = ["Auth.Tests.AccountTests.WithTheGlobalAlias"]
+
+[[test]]
+name = "InAnAttributeList"
+file = "AccountTests.cs"
+line = 78
+runner = ["Auth.Tests.AccountTests.InAnAttributeList"]
+
+[[test]]
+name = "OverSeveralLines"
+file = "AccountTests.cs"
+line = 87
+runner = ["Auth.Tests.AccountTests.OverSeveralLines(attempt: \"secret\", signedIn: True)"]
+
+[[test]]
+name = "UsesAHelper"
+file = "AccountTests.cs"
+line = 113
+runner = ["Auth.Tests.AccountTests.UsesAHelper"]
+
+# `[SlowFact]`, an attribute of the example that derives from `Fact`.
+[[undetected]]
+runner = "Auth.Tests.UndetectedTests.WithADerivedAttribute"
+spec = "DETECT-043"
+
+# `[Check]`, a `using` alias of `Fact`.
+[[undetected]]
+runner = "Auth.Tests.UndetectedTests.WithAnAlias"
+spec = "DETECT-043"

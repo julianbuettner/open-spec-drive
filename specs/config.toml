@@ -1,0 +1,13 @@
+# Domains: ID prefix and folder below `specs/`.
+# The prefix never changes; the folder can be renamed or moved without changing IDs.
+domains = [
+  { prefix = "FORMAT", folder = "spec-format" },
+  { prefix = "COVER", folder = "coverage" },
+  { prefix = "DETECT", folder = "detection" },
+  { prefix = "BUILD", folder = "engineering" },
+]
+
+# Where tests and lint rules are searched, relative to the repository root.
+code_roots = [
+  { path = ".", language = "rust" },
+]

@@ -1,0 +1,25 @@
+[workspace]
+resolver = "3"
+members = ["crates/test-detection", "crates/spec-core", "crates/spec-cli"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.100"
+license = "MIT"
+repository = "https://github.com/julianbuettner/open-spec-drive"
+# Released as tags of the repository, not on crates.io.
+publish = false
+
+[workspace.dependencies]
+spec-core = { path = "crates/spec-core" }
+test-detection = { path = "crates/test-detection" }
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+# BUILD-002 and BUILD-003, enforced by clippy.
+[workspace.lints.clippy]
+too_many_lines = "warn"
+unwrap_used = "warn"
+expect_used = "warn"

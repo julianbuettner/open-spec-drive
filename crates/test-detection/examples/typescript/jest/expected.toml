@@ -1,0 +1,111 @@
+# The tests that detection finds in this example, in the order of their files and lines
+# (DETECT-034, `tests/detection.rs`), each with the names its runner lists for it
+# (DETECT-036, DETECT-037), and the tests that the runner lists and detection does not
+# find, each with the spec that says why (DETECT-035, `tests/runners/`).
+
+[[test]]
+name = "a focused test"
+file = "src/focused.test.ts"
+line = 6
+runner = ["a focused test"]
+
+[[test]]
+name = "focused with fit"
+file = "src/focused.test.ts"
+line = 10
+runner = ["focused with fit"]
+
+[[test]]
+name = "skipped while others are focused"
+file = "src/focused.test.ts"
+line = 14
+runner = ["skipped while others are focused"]
+
+[[test]]
+name = "starts empty"
+file = "src/queue.test.ts"
+line = 5
+runner = ["starts empty"]
+
+[[test]]
+name = "pops in the order of pushing"
+file = "src/queue.test.ts"
+line = 10
+runner = ["queue > pops in the order of pushing"]
+
+[[test]]
+name = "empties the queue"
+file = "src/queue.test.ts"
+line = 18
+runner = ["queue > drain > empties the queue"]
+
+[[test]]
+name = "is skipped with its block"
+file = "src/queue.test.ts"
+line = 27
+runner = ["queue > a skipped block > is skipped with its block"]
+
+[[test]]
+name = "a name on its own line"
+file = "src/queue.test.ts"
+line = 32
+runner = ["a name on its own line"]
+
+[[test]]
+name = "a skipped test"
+file = "src/queue.test.ts"
+line = 38
+runner = ["a skipped test"]
+
+[[test]]
+name = "skipped with xit"
+file = "src/queue.test.ts"
+line = 40
+runner = ["skipped with xit"]
+
+[[test]]
+name = "skipped with xtest"
+file = "src/queue.test.ts"
+line = 42
+runner = ["skipped with xtest"]
+
+[[test]]
+name = "a test still to write"
+file = "src/queue.test.ts"
+line = 44
+runner = ["a test still to write"]
+
+[[test]]
+name = "a test that is expected to fail"
+file = "src/queue.test.ts"
+line = 46
+runner = ["a test that is expected to fail"]
+
+[[test]]
+name = "a concurrent test"
+file = "src/queue.test.ts"
+line = 50
+runner = ["a concurrent test"]
+
+[[test]]
+name = "uses a helper"
+file = "src/queue.test.ts"
+line = 61
+runner = ["uses a helper"]
+
+# `it.each`.
+[[undetected]]
+runner = "pushes 1"
+file = "src/queue.test.ts"
+spec = "DETECT-014"
+
+[[undetected]]
+runner = "pushes 2"
+file = "src/queue.test.ts"
+spec = "DETECT-014"
+
+# `test.each` with a table.
+[[undetected]]
+runner = "pushes 1 and 2"
+file = "src/queue.test.ts"
+spec = "DETECT-014"

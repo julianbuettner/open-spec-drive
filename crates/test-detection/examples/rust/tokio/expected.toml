@@ -1,0 +1,40 @@
+# The tests that detection finds in this example, in the order of their files and lines
+# (DETECT-034, `tests/detection.rs`), each with the names its runner lists for it
+# (DETECT-036, DETECT-037), and the tests that the runner lists and detection does not
+# find, each with the spec that says why (DETECT-035, `tests/runners/`).
+
+[[test]]
+name = "counts_down_to_zero"
+file = "src/lib.rs"
+line = 19
+runner = ["tests::counts_down_to_zero"]
+
+[[test]]
+name = "runs_on_several_threads"
+file = "src/lib.rs"
+line = 24
+runner = ["tests::runs_on_several_threads"]
+
+[[test]]
+name = "ignored_test"
+file = "src/lib.rs"
+line = 31
+runner = ["tests::ignored_test"]
+
+[[test]]
+name = "uses_a_helper"
+file = "src/lib.rs"
+line = 39
+runner = ["tests::uses_a_helper"]
+
+[[test]]
+name = "a_plain_test_with_its_own_runtime"
+file = "src/lib.rs"
+line = 45
+runner = ["tests::blocking::a_plain_test_with_its_own_runtime"]
+
+[[test]]
+name = "finishes_within_a_second"
+file = "tests/timeout.rs"
+line = 8
+runner = ["finishes_within_a_second"]
